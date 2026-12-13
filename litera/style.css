@@ -117,3 +117,12 @@ body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#06111e85;bac
 @media (max-width:365px){#deck{grid-template-columns:1fr auto 1fr}#count{font-size:.8rem}#next,#prev{width:39px}#note{font-size:.78rem}.hero .caption{gap:5px}.hero .caption span{gap:4px}}
 @media (max-height:580px){#line{max-height:36dvh}}
 #readingTop,#deck{pointer-events:none}#readingTop button,#deck button{pointer-events:auto}
+
+#novel{position:relative;background:#f1eae1;border-radius:18px;overflow:hidden;margin-top:24px}#novel a{display:flex;align-items:center;gap:23px;padding-right:50px;text-decoration:none;color:inherit}
+#novel img{width:138px;height:158px;object-fit:cover;object-position:center 20%;align-self:stretch}
+#novel a>span{display:flex;flex-direction:column;gap:4px;padding-block:13px}
+#novel small{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:#875139}
+#novel strong{font:600 2rem/1.14 var(--serif);letter-spacing:-.03em}#novel a span span{font-size:.96rem;color:#605645}
+#novel b{font-weight:600;color:#b13a28;font-size:.94rem;margin-top:8px}#novel .save{position:absolute;top:10px;right:10px;background:#fff9;color:#a13929}
+.sectionHead.onlyNovel{display:none}
+@media(max-width:680px){#novel{margin-top:18px;border-radius:16px}#novel a{gap:14px;padding-right:36px}#novel img{width:28%;height:auto;min-height:128px;max-height:155px}#novel .save{width:30px;height:30px;right:6px;top:7px}#novel .save svg{width:17px;height:17px}#novel strong{font-size:clamp(1.2rem,5.5vw,1.8rem)}#novel a span span{font-size:.81rem}#novel small{font-size:.62rem;letter-spacing:.06em}#novel b{font-size:.82rem}.sectionHead h2{font-size:clamp(1.26rem,5.7vw,1.72rem)}}

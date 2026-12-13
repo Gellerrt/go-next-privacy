@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101119">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Литера">
+<meta name="description" content="Три товарища. Иллюстрированный пересказ романа Эриха Марии Ремарка в 20 эпизодах. Историю рассказывает Робби.">
+<meta name="robots" content="noindex,nofollow">
+<title>Три товарища · Литера</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../litera-180.png">
+<link rel="icon" href="../litera-192.png">
+<link rel="preload" as="image" href="./p21.jpg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./edition.css">
+<script defer src="./story.js"></script>
+<script defer src="./score.js"></script>
+<script defer src="./edition.js"></script>
+</head>
+<body class="reading">
+<main id="reader" aria-label="Три товарища">
+<div class="blur" aria-hidden="true"></div>
+<div class="frame ready">
+<div id="painting" aria-hidden="true"></div><button id="retry" hidden>Загрузить рисунок ещё раз</button>
+<div id="glass"></div>
+<div id="touch" role="button" aria-label="Следующий фрагмент" tabindex="0"></div>
+<div id="readingTop">
+<div id="timeline"></div>
+<div class="tools"><button id="exit" aria-label="К обложке" class="round" data-i="close"></button><button id="bookName"></button>
+<button id="sound" class="round" aria-label="Музыка"></button>
+<button id="type" class="round" aria-label="Настройки чтения">Aa</button>
+<button id="favorite" class="round" aria-label="Закладка"></button></div>
+</div>
+<article id="card">
+<button id="chapter"></button>
+<p id="line" aria-live="polite"></p>
+
+</article>
+<div id="deck"><div class="deckside"><button class="round" id="eye" data-i="eye" aria-label="Рассмотреть иллюстрацию"></button>
+<button class="round" id="list" data-i="list" aria-label="Оглавление"></button></div>
+<div class="transport">
+<button id="prev" class="round" data-i="prev" aria-label="Назад"></button>
+<button id="auto" class="round" aria-label="Авточтение"></button>
+<button id="next" class="round" data-i="next" aria-label="Далее"></button>
+</div><span id="count"></span></div>
+<div id="hint" hidden>Коснись справа или смахни вверх</div>
+<section id="cover">
+ <div class="coverHead">
+ <a href="../" class="brand"><svg aria-hidden="true" viewBox="0 0 48 48" width="42" height="42" fill="currentColor"><path d="M2 12Q13 13 22.5 21V42Q13 34 2 33ZM46 12Q35 13 25.5 21V42Q35 34 46 33Z"/><path d="M24 1Q25 9 32 10Q25 11 24 19Q23 11 16 10Q23 9 24 1"/></svg>Литера</a>
+ <div class="actions"><button id="coverMusic" class="round" aria-label="Музыка" data-i="sound"></button><button id="about" data-i="info" class="round" aria-label="Об этом издании"></button></div>
+ </div>
+ <div class="intro">
+ <div class="edition">Иллюстрированный пересказ</div>
+ <h1>Три товарища</h1>
+ <p>Эрих Мария Ремарк</p>
+ <div class="details">20 эпизодов <em>·</em> 80 иллюстраций <em>·</em> 20 мин</div>
+ <div class="coverButtons">
+ <button class="primary" id="go" disabled>Загрузка…</button>
+ <button id="contents" class="round" aria-label="Оглавление" data-i="list"></button>
+ </div>
+ <div id="progress"></div>
+ </div>
+ </section>
+ <section id="final" hidden></section>
+</div>
+</main>
+<dialog id="sheet"><div class="sheetTop"><h2 id="modalTitle"></h2><button class="round" data-i="close" id="dismiss" aria-label="Закрыть"></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

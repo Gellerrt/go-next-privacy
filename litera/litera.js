@@ -35,7 +35,15 @@ const normalize=s=>s.trim().toLowerCase().replaceAll('ё','е').replaceAll('-','
 function drawHome(){
   const home=tab==='home',term=normalize(query.value),filtered=books.filter(b=>(home||saved(b))&&(!grade.value||b.id===+grade.value)&&normalize(b.title+' '+b.author).includes(term));
   $$('nav button').forEach(btn=>{btn.classList.toggle('here',btn.dataset.tab===tab);btn.setAttribute('aria-pressed',btn.dataset.tab===tab)});
-  $('#heading').textContent=term?'Результаты':home?'Все книги':'Моя полка';
+  $('#heading').textContent=term?'Результаты':home?'По школьной программе':'Моя полка';
+  let featured={id:12,title:'Три товарища'};
+  let novel=$('#novel');
+  if(!novel){novel=document.createElement('section');novel.id='novel';hero.after(novel)}
+  novel.hidden=!!grade.value||(!home&&!saved(featured))||!normalize('Три товарища Эрих Мария Ремарк').includes(term);
+  let state={};try{state=JSON.parse(localStorage.getItem('litera.three.v1')||'{}')}catch{}
+  let resumeLabel=state.done?'Перечитать':state.pos?'Продолжить · '+Math.round(100*state.pos/120)+'%':'Читать';
+  novel.innerHTML=`<a href="./three/"><img src="./three/p21.jpg" alt=""><span><small>Вне программы</small><strong>Три товарища</strong><span>Эрих Мария Ремарк</span><b>${resumeLabel} →</b></span></a>${saveBtn(featured)}`;
+  $('.sectionHead').classList.toggle('onlyNovel',!novel.hidden&&!filtered.length);
   $('#gLabel').textContent=grade.value?grade.value+' класс':'Все классы';
   hero.hidden=!home||!!grade.value||!searchBox.hidden;
   let current=by(pref.last),resume=current&&!done(current)&&position(current)>0,b=resume?current:by(7);
@@ -49,6 +57,7 @@ function drawHome(){
   `<div class="empty"><h3>${!home&&!pref.saved.length?'Здесь будут любимые книги':'Ничего не нашлось'}</h3>
   <p>${!home&&!pref.saved.length?'Нажми на закладку у обложки, чтобы добавить книгу на полку.':'Попробуй другой класс, название или фамилию автора.'}</p>
   <button class="primary" data-all>Все книги</button></div>`;
+  if(!novel.hidden&&!filtered.length)grid.innerHTML='';
 }
 function showTab(next){tab=next;grade.value='';query.value='';searchBox.hidden=true;drawHome();window.scrollTo(0,0)}
 function bookmark(b){let was=saved(b);if(was)pref.saved=pref.saved.filter(x=>x!==b.id);else pref.saved.push(b.id);save();toast(was?'Книга убрана с полки':'Книга добавлена на полку');if(story)mark();else drawHome()}
@@ -60,7 +69,7 @@ lib.addEventListener('click',e=>{
   if(x.dataset.tab)showTab(x.dataset.tab);
   else if(x.hasAttribute('data-all'))showTab('home');
   else if(x.dataset.read)launch(by(x.dataset.read));
-  else if(x.dataset.save)bookmark(by(x.dataset.save));
+  else if(x.dataset.save)bookmark(+x.dataset.save===12?{id:12}:by(x.dataset.save));
 });
 const theme=c=>$('meta[name=theme-color]').setAttribute('content',c);
 function launch(b,start){
@@ -216,7 +225,7 @@ function settings(){
 }
 bind('type',settings);bind('tune',settings);
 function about(){
- modal('О Литере',`<div class="setting"><p>Здесь семь пересказов русской классики. В каждой книге четыре иллюстрации и двенадцать фрагментов текста.</p>
+ modal('О Литере',`<div class="setting"><p>Здесь семь пересказов русской классики и «Три товарища» Ремарка. В школьных историях по 4 рисунка, в книге Ремарка их 80.</p>
  <p>Листай вверх или касайся правой части экрана. Коснись слева, чтобы вернуться. Кнопка ▶ внизу включает автолистание.</p>
  <p>Нажми на название, чтобы перейти к другой сцене. Под текстом можно открыть подсказку к сюжету. Значок глаза скроет текст.</p></div>
  <div class="setting"><b>На экран телефона</b>
@@ -227,7 +236,7 @@ function about(){
  if(installEvent)bind('install',async()=>{let prompt=installEvent;installEvent=null;sheet.close();await prompt.prompt()});
  if('serviceWorker' in navigator){
    navigator.serviceWorker.ready.then(reg=>{
-    let el=$('#offline');if(el&&reg.active&&reg.scope===new URL('./',location.href).href)el.textContent='Все семь книг и музыка доступны на этом устройстве без интернета.'
+    let el=$('#offline');if(el&&reg.active&&reg.scope===new URL('./',location.href).href)el.textContent='Книги и музыка доступны на этом устройстве без интернета.'
    }).catch(()=>{})
  }
 }
@@ -246,3 +255,5 @@ drawHome();route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{})
 }
+
+window.addEventListener('pageshow',event=>{if(event.persisted&&!story)drawHome()});

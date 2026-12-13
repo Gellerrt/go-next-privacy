@@ -1,0 +1,63 @@
+/* Литера • Три товарища */
+:root{background:#101119;--warm:#ffdda6}
+body{height:100dvh;touch-action:manipulation}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--warm)}
+.blur{background-image:url(./p21.jpg);filter:blur(56px) brightness(.26)}
+.frame{background:#090e14;width:min(100vw,70dvh,750px);height:100dvh}
+.frame.ready #readingTop,.frame.ready #deck,.frame.ready #card,.frame.ready #hint,.frame.ready #touch,.frame.ready #glass{display:none}
+#cover{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;background:#0c121a;overflow-y:auto;touch-action:pan-y}
+#cover:before,#cover:after{position:absolute;inset:0;content:"";pointer-events:none;z-index:-1}
+#cover:before{background:url(./p21.jpg) center top/cover no-repeat;bottom:10%}
+#cover:after{background:linear-gradient(180deg,#070910b0,transparent 20%,transparent 43%,#0c121a33 51%,#0c121aee 76%,#0c121a 89%)}
+.coverHead{display:flex;justify-content:space-between;align-items:center;margin:calc(var(--top) + 14px) 5% 0}
+.coverHead .brand{color:#fffaee;display:flex;align-items:center;gap:7px;font-size:1.62rem;letter-spacing:-1px;text-shadow:0 1px 5px #141110}
+.coverHead .brand svg{width:30px;height:30px;color:#fff2db}
+.coverHead .actions button,#contents{background:#1713146e;border:1px solid #fff5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.intro{width:100%;padding:38px 4.5% calc(var(--bot) + clamp(15px,3.5dvh,38px));text-align:center;color:#fffbf2;text-shadow:0 2px 7px #04080b75}
+.edition{font-size:clamp(.64rem,2.72vw,.76rem);letter-spacing:.17em;color:var(--warm);font-weight:650;text-transform:uppercase}
+.intro h1{font:500 clamp(2rem,min(12vw,7.9dvh),4.6rem)/1 var(--serif);letter-spacing:-.042em;margin:12px 0 9px}
+.intro p{font:400 clamp(1.05rem,2.6dvh,1.55rem) var(--serif)}
+.details{margin:16px 0 0;color:#fffbf2c4;font-size:clamp(.76rem,3.4vw,.95rem)}
+.details em{color:var(--warm);margin:0 .28em}
+.coverButtons{width:min(94%,386px);margin:clamp(18px,3.5dvh,36px) auto 14px;display:flex;gap:13px}
+#go{flex:1;background:#fff3dd;color:#251c13;min-height:54px}
+#contents{height:54px;width:54px}
+#progress{color:#fffbf29e;font-size:.82rem;min-height:1rem}
+#glass{background:linear-gradient(#040609bf,transparent 21%,transparent 30%,#0a0f1630 42%,#080d16cb 60%,#090e14 77%)}
+#painting .scene,#painting .panel{animation:none}
+.scene{bottom:22%;inset-inline:0;background:#0e131b}
+#painting .panel{background-size:200% 200%}
+.frame.clean .scene{width:min(100%,66.666dvh);inset:0;margin:auto;aspect-ratio:2/3;height:min(150vw,100dvh);max-height:100dvh}
+.frame.clean .panel{width:101%;height:101%}
+#card{bottom:calc(95px + var(--bot));left:6.6%;right:6.6%;text-shadow:0 1px 9px #0009,0 1px 3px #000b}
+#chapter{gap:7px;color:var(--warm);font-size:clamp(.79rem,1.75dvh,.94rem)}
+#chapter svg{width:17px;height:17px}
+#line{margin:6px 0 0;line-height:1.34}
+#count{font-size:clamp(.74rem,3.4vw,.91rem);padding:0;white-space:nowrap}
+#timeline{gap:3px}
+#timeline span{height:100%}#timeline .now{background:linear-gradient(90deg,#fff var(--fraction),#ffb890 var(--fraction))}
+#auto{background:#fff2db}
+#retry{position:absolute;top:27%;left:50%;transform:translateX(-50%);z-index:5;background:#0a101de8;border-radius:25px;padding:14px;width:max-content}
+.tocEntry{display:grid;grid-template-columns:27px 1fr 32px;gap:11px;width:100%;min-height:47px;border-bottom:1px solid #19181711;text-align:left;font-weight:500}
+.tocEntry b{font-size:.92rem;color:#95734e;font-weight:500}
+.tocEntry small{text-align:right;margin:0!important;font-variant-numeric:tabular-nums}
+.tocEntry.here,.tocEntry.here b{font-weight:650;color:#bd412e}.pinned{font-size:.88rem;padding:7px 0}.pinned svg{color:#bd412e;width:18px}
+#modalBody>small{margin-block:13px}
+.booklink{font-weight:600;color:#b33e31;display:inline-flex;padding:10px 0 14px}
+#final .booklink{color:#ffe3b6}#final h2{font-size:2.8rem}
+#final{background:linear-gradient(#0c111639,#0a1019 75%)}
+#modalBody p{font-size:.99rem}#modalBody p.sheetNote{font-size:1.28rem}
+@media(max-height:710px){.intro{padding-bottom:calc(15px + var(--bot))}.details{margin-top:9px}.coverButtons{margin:15px auto 9px}#go,#contents{height:47px;min-height:47px}#contents{width:47px}#card{bottom:calc(71px + var(--bot))}#line{line-height:1.24}.intro h1{margin:8px auto 5px}}
+@media(max-width:360px){#deck{inset-inline:3%}.deckside button{width:31px}#count{font-size:.72rem}.coverHead .round{width:37px;height:37px}}
+@media(max-height:550px) and (orientation:landscape){
+.frame{width:min(100vw,990px)}
+#cover:before{inset:0 52% 0 0;background-position:50% 30%}
+#cover:after{background:linear-gradient(90deg,transparent 28%,#0c121a 48%)}
+.intro{width:56%;margin:auto 0 auto auto;padding:10px 3% 16px}.intro h1{font-size:min(3.4rem,6.5vw)}
+.coverHead{margin:8px 3% 0}.edition{font-size:.6rem}
+#card{left:42%;right:5%;bottom:67px}
+#deck{left:42%;bottom:9px}
+#glass{background:linear-gradient(90deg,transparent 24%,#090e14 40%)}
+#painting .scene{bottom:0;width:40%}
+.frame.clean #painting .scene{inset:0;margin:auto;height:100%;width:66.666dvh}#line{margin-top:1px;line-height:1.22}#chapter{min-height:24px}
+}
