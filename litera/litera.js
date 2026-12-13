@@ -43,7 +43,13 @@ function drawHome(){
   let state={};try{state=JSON.parse(localStorage.getItem('litera.three.v1')||'{}')}catch{}
   let resumeLabel=state.done?'Перечитать':state.pos?'Продолжить · '+Math.round(100*state.pos/120)+'%':'Читать';
   novel.innerHTML=`<a href="./three/"><img src="./three/p21.jpg" alt=""><span><small>Вне программы</small><strong>Три товарища</strong><span>Эрих Мария Ремарк</span><b>${resumeLabel} →</b></span></a>${saveBtn(featured)}`;
-  $('.sectionHead').classList.toggle('onlyNovel',!novel.hidden&&!filtered.length);
+  let shadow={id:13,title:'Тень над Иннсмутом'},inn=$('#innsmouth');
+  if(!inn){inn=document.createElement('section');inn.id='innsmouth';hero.after(inn)}
+  inn.hidden=!!grade.value||(!home&&!saved(shadow))||!normalize('Тень над Иннсмутом Говард Филлипс Лавкрафт The Shadow over Innsmouth H. P. Lovecraft').includes(term);
+  let reading={};try{reading=JSON.parse(localStorage.getItem('litera.innsmouth.v1')||'{}')||{}}catch{}
+  const label=reading.done?'Перечитать':reading.pos?'Продолжить · '+Math.floor(100*reading.pos/(reading.total||842))+'%':'Читать';
+  inn.innerHTML=`<a href="./innsmouth/"><img src="./innsmouth/p32.jpg" alt=""><span><small>Полный текст · 5 глав</small><strong>Тень над Иннсмутом</strong><span>Говард Филлипс Лавкрафт</span><b>${label} →</b></span></a>${saveBtn(shadow)}`;
+  $('.sectionHead').classList.toggle('onlyNovel',(!novel.hidden||!inn.hidden)&&!filtered.length);
   $('#gLabel').textContent=grade.value?grade.value+' класс':'Все классы';
   hero.hidden=!home||!!grade.value||!searchBox.hidden;
   let current=by(pref.last),resume=current&&!done(current)&&position(current)>0,b=resume?current:by(7);
@@ -57,7 +63,7 @@ function drawHome(){
   `<div class="empty"><h3>${!home&&!pref.saved.length?'Здесь будут любимые книги':'Ничего не нашлось'}</h3>
   <p>${!home&&!pref.saved.length?'Нажми на закладку у обложки, чтобы добавить книгу на полку.':'Попробуй другой класс, название или фамилию автора.'}</p>
   <button class="primary" data-all>Все книги</button></div>`;
-  if(!novel.hidden&&!filtered.length)grid.innerHTML='';
+  if((!novel.hidden||!inn.hidden)&&!filtered.length)grid.innerHTML='';
 }
 function showTab(next){tab=next;grade.value='';query.value='';searchBox.hidden=true;drawHome();window.scrollTo(0,0)}
 function bookmark(b){let was=saved(b);if(was)pref.saved=pref.saved.filter(x=>x!==b.id);else pref.saved.push(b.id);save();toast(was?'Книга убрана с полки':'Книга добавлена на полку');if(story)mark();else drawHome()}
@@ -69,7 +75,7 @@ lib.addEventListener('click',e=>{
   if(x.dataset.tab)showTab(x.dataset.tab);
   else if(x.hasAttribute('data-all'))showTab('home');
   else if(x.dataset.read)launch(by(x.dataset.read));
-  else if(x.dataset.save)bookmark(+x.dataset.save===12?{id:12}:by(x.dataset.save));
+  else if(x.dataset.save)bookmark([12,13].includes(+x.dataset.save)?{id:+x.dataset.save}:by(x.dataset.save));
 });
 const theme=c=>$('meta[name=theme-color]').setAttribute('content',c);
 function launch(b,start){

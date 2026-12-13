@@ -234,7 +234,7 @@ function about(){
 }
 async function checkCache(){
  try{const reg=await navigator.serviceWorker.ready;
- const cache=await caches.open('litera-app-'+reg.scope+'-02');
+ const cache=await caches.open('litera-app-'+reg.scope+'-03');
  const list=await cache.keys(),el=$('#offline');
  if(el&&list.filter(k=>k.url.includes('/three/p')&&k.url.endsWith('.jpg')).length===21)el.textContent='Книга и музыка загружены для чтения без интернета.'
  }catch{}
