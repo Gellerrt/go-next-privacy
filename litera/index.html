@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Литера">
+<meta name="description" content="Семь коротких историй по мотивам русской классики. Читайте в своём темпе с иллюстрациями и музыкой.">
+<meta name="robots" content="noindex,nofollow">
+<title>Литера · Книги в сценах</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./litera-180.png">
+<link rel="icon" href="./litera-192.png">
+<link rel="preload" as="image" href="./hero.jpg">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./books.js"></script>
+<script defer src="./music.js"></script>
+<script defer src="./litera.js"></script>
+</head>
+<body>
+<div class="wrapper" id="library">
+<header><button id="brand" class="brand" aria-label="Литера, в библиотеку"><svg aria-hidden="true" viewBox="0 0 48 48" width="42" height="42" fill="currentColor"><path d="M2 12Q13 13 22.5 21V42Q13 34 2 33ZM46 12Q35 13 25.5 21V42Q35 34 46 33Z"/><path d="M24 1Q25 9 32 10Q25 11 24 19Q23 11 16 10Q23 9 24 1"/></svg>Литера</button>
+<nav><button data-tab="home" class="here"><i data-i="books"></i>Библиотека</button><button data-tab="saved"><i data-i="save"></i>Моя полка</button></nav>
+<div class="actions"><button id="lookup" aria-label="Поиск" class="round" data-i="search"></button><button id="tune" class="round" aria-label="Настройки" data-i="tune"></button></div></header>
+<div class="searchbox" hidden><i data-i="search"></i><input id="query" autocomplete="off" placeholder="Книга или автор" type="search" aria-label="Название книги или имя автора"><button id="clear" aria-label="Закрыть поиск" data-i="close"></button></div>
+<main>
+<section class="hero" id="hero" aria-label="Избранная история"></section>
+<div class="sectionHead"><h2 id="heading">Все книги</h2><label class="choose"><span id="gLabel">Все классы</span><i data-i="down"></i><select aria-label="Фильтр по классу" id="grade"><option value="">Все классы</option></select></label></div>
+<section id="grid" aria-label="Книги"></section>
+<footer><span>Художественные пересказы · 5–11 классы</span><button id="about">О Литере</button></footer>
+</main>
+</div>
+<main id="reader" aria-label="Чтение" hidden>
+<div class="blur" aria-hidden="true"></div>
+<div class="frame">
+<div id="painting" aria-hidden="true"></div><div id="weather"></div>
+<div id="glass"></div>
+<div id="touch" role="button" aria-label="Следующий фрагмент" tabindex="0"></div>
+<div id="readingTop">
+<div id="timeline"></div>
+<div class="tools"><button id="exit" aria-label="В библиотеку" class="round" data-i="close"></button><button id="bookName"></button>
+<button id="sound" class="round" aria-label="Музыка"></button>
+<button id="type" class="round" aria-label="Настройки чтения">Aa</button>
+<button id="favorite" class="round" aria-label="На полку"></button></div>
+</div>
+<article id="card">
+<button id="chapter"></button>
+<p id="line" aria-live="polite"></p>
+<button id="note"></button>
+</article>
+<div id="deck"><div class="deckside"><button class="round" id="eye" data-i="eye" aria-label="Рассмотреть иллюстрацию"></button>
+<button class="round" id="list" data-i="list" aria-label="Список сцен"></button></div>
+<div class="transport">
+<button id="prev" class="round" data-i="prev" aria-label="Назад"></button>
+<button id="auto" class="round" aria-label="Авточтение"></button>
+<button id="next" class="round" data-i="next" aria-label="Далее"></button>
+</div><span id="count"></span></div>
+<div id="hint" hidden>Коснись справа или смахни вверх</div>
+<section id="final" hidden></section>
+</div>
+</main>
+<dialog id="sheet"><div class="sheetTop"><h2 id="modalTitle"></h2><button class="round" data-i="close" id="dismiss" aria-label="Закрыть"></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
